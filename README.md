@@ -4,6 +4,19 @@ An end-to-end, leakage-free materials-informatics pipeline predicting rotating-b
 
 Every metric, table, and plot in this README was generated directly by running `python src/train.py` (fixed seed `42`) on the attached NIMS dataset (`data/data.csv`).
 
+## TL;DR
+
+| | |
+| :--- | :--- |
+| **Data** | 437 NIMS rotating-bending fatigue tests, 155 unique steel heats |
+| **Best model** | SVR (RBF), tuned with nested GroupKFold |
+| **Unseen-heat accuracy** | R² = 0.966, MAE = 22.3 MPa, RMSE = 31.9 MPa (nested GroupKFold) |
+| **Leakage check** | Plain random KFold reports MAE = 16.4 MPa, which is 23% too optimistic for unseen heats |
+| **Uncertainty** | 90% conformal intervals, 91.5% empirical coverage, about ±49 MPa wide |
+| **Key physics recovered** | Higher tempering temperature lowers strength (about -98 MPa from 550 to 650 °C in Cr-Mo steel); Cr and Mo raise it |
+| **Weak spots** | Carburized and high-Si spring steels (MAE about 46-50 MPa), where case depth and surface data are missing |
+| **App** | Streamlit predictor with prediction intervals, out-of-range warnings and local SHAP |
+
 ---
 
 ## 1. Problem Statement
@@ -185,7 +198,7 @@ Complementing this with exact TreeSHAP on the best tree model (**`XGBoost`**):
 ```bash
 # 1. Create virtual environment and install dependencies
 python -m venv .venv
-.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # 2. Reproduce all experiments, tables, figures, and saved model
@@ -194,3 +207,21 @@ python src/train.py
 # 3. Launch interactive prediction & SHAP app
 streamlit run app/app.py
 ```
+
+> The full pipeline takes several minutes (repeated and nested cross-validation). The app only needs the saved model in `models/` and runs without retraining.
+
+---
+
+## 9. Reproducibility Notes
+
+- Fixed seed `42` throughout. `requirements.txt` pins `scikit-learn==1.7.1`, the version used to save `models/final_model.joblib`; other versions load the model with a warning.
+- Results for Ridge, Random Forest and LightGBM reproduce exactly across environments. Boosted-tree results (XGBoost, Gradient Boosting) can shift by roughly 0.1-0.6 MPa MAE between library versions, which is well inside the fold-to-fold standard deviation reported above.
+- The engineered-feature gains in Section 4A are small (under 1 MPa MAE) compared with fold-to-fold variation (about ±5 MPa), so they should be read as a modest, model-dependent improvement rather than a decisive one.
+
+## 10. Data Source & Acknowledgment
+
+The data is the NIMS (National Institute for Materials Science, Japan) steel fatigue dataset, widely distributed on Kaggle. It was originally analyzed in Agrawal et al., *Integrating Materials and Manufacturing Innovation* (2014), "Exploration of data science techniques to predict fatigue strength of steel from composition and processing parameters". All modeling, validation design, feature engineering and analysis in this repository are my own work.
+
+## 11. License
+
+MIT, see `LICENSE`.

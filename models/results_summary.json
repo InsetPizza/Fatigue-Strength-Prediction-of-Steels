@@ -1,0 +1,182 @@
+{
+  "dataset": {
+    "n_rows": 437,
+    "n_raw_features": 25,
+    "n_engineered_features": 5,
+    "n_groups": 155,
+    "group_size_counts": {
+      "1": 17,
+      "2": 6,
+      "3": 120,
+      "4": 12
+    },
+    "n_carburized": 48,
+    "process_family_counts": {
+      "Q&T Standard": 360,
+      "Carburized": 48,
+      "Q&T Low-Temp (Spring)": 18,
+      "Normalized-only": 11
+    },
+    "fatigue_min": 225.0,
+    "fatigue_max": 1190.0,
+    "fatigue_mean": 552.9038901601831,
+    "fatigue_std": 186.63052816853136
+  },
+  "best_model_name": "SVR (RBF)",
+  "best_model_params": {
+    "model__gamma": 0.01,
+    "model__epsilon": 10.0,
+    "model__C": 1000.0
+  },
+  "best_model_nested_group_cv": {
+    "R2_mean": 0.9662,
+    "R2_std": 0.0139,
+    "MAE_mean": 22.2883,
+    "MAE_std": 4.526,
+    "RMSE_mean": 31.8625,
+    "RMSE_std": 6.8552,
+    "MAPE_mean": 3.9968,
+    "MAPE_std": 0.566
+  },
+  "best_model_fixed_5x5_group_cv": {
+    "R2_mean": 0.9633,
+    "R2_std": 0.0212,
+    "MAE_mean": 21.4187,
+    "MAE_std": 4.1086,
+    "RMSE_mean": 30.9449,
+    "RMSE_std": 6.4538,
+    "MAPE_mean": 3.8131,
+    "MAPE_std": 0.438
+  },
+  "best_model_fixed_5x5_random_cv": {
+    "R2_mean": 0.9834,
+    "R2_std": 0.0057,
+    "MAE_mean": 16.4021,
+    "MAE_std": 2.6715,
+    "RMSE_mean": 23.3304,
+    "RMSE_std": 4.8609,
+    "MAPE_mean": 2.9712,
+    "MAPE_std": 0.3864
+  },
+  "uncertainty": {
+    "conformal_90": {
+      "coverage_mean": 0.915,
+      "coverage_std": 0.0509,
+      "mean_width_mpa": 91.74,
+      "q_hat_cv_mean_mpa": 45.87,
+      "q_hat_final_mpa": 48.82
+    },
+    "quantile_gbr_90": {
+      "coverage_mean": 0.7087,
+      "coverage_std": 0.1162,
+      "mean_width_mpa": 137.39
+    }
+  },
+  "sensitivity": {
+    "scm_reference_comp": {
+      "C": 0.39,
+      "Si": 0.26,
+      "Mn": 0.75,
+      "P": 0.017,
+      "S": 0.013,
+      "Ni": 0.05,
+      "Cr": 1.01,
+      "Cu": 0.09,
+      "Mo": 0.17
+    },
+    "sc_reference_comp": {
+      "C": 0.42,
+      "Si": 0.25,
+      "Mn": 0.8,
+      "P": 0.017,
+      "S": 0.019,
+      "Ni": 0.02,
+      "Cr": 0.1,
+      "Cu": 0.02,
+      "Mo": 0.0
+    },
+    "tt_sweep_scm_550_to_650_MPa": [
+      592.17,
+      494.07
+    ],
+    "tt_sweep_scm_delta_MPa": -98.1,
+    "tt_sweep_scm_slope_MPa_per_100C": -98.1,
+    "tt_sweep_sc_550_to_650_MPa": [
+      454.11,
+      371.06
+    ],
+    "tt_sweep_sc_delta_MPa": -83.04,
+    "inc_sweep_scm_0_to_016_MPa": [
+      524.6,
+      532.46
+    ],
+    "inc_sweep_scm_delta_MPa": 7.87,
+    "inc_sweep_sc_0_to_016_MPa": [
+      410.71,
+      403.2
+    ],
+    "inc_sweep_sc_delta_MPa": -7.51
+  },
+  "metallurgical_correlations": {
+    "spearman_C_vs_Fatigue_all": -0.1757,
+    "spearman_C_vs_Fatigue_non_carburized": 0.1628,
+    "spearman_TT_vs_Fatigue_QT": -0.511,
+    "spearman_HJP_vs_Fatigue_QT": -0.511,
+    "spearman_Cr_vs_Fatigue_all": 0.6334,
+    "spearman_Mo_vs_Fatigue_all": 0.5707,
+    "spearman_inclusions_vs_Fatigue_all": -0.2878,
+    "spearman_inclusions_vs_Fatigue_non_carb": -0.2795,
+    "spearman_inclusions_vs_Cr": -0.3554,
+    "spearman_inclusions_vs_Mo": -0.0714
+  },
+  "top_5_permutation_features": [
+    {
+      "feature": "TT",
+      "importance_mean": 60.121103337900216,
+      "importance_std": 10.289541209986831
+    },
+    {
+      "feature": "HJP",
+      "importance_mean": 35.54193475255965,
+      "importance_std": 7.751290843934605
+    },
+    {
+      "feature": "Tt",
+      "importance_mean": 27.462951354134297,
+      "importance_std": 10.562317367579345
+    },
+    {
+      "feature": "CE",
+      "importance_mean": 19.91083494704683,
+      "importance_std": 6.697240565211319
+    },
+    {
+      "feature": "C",
+      "importance_mean": 10.126593671397853,
+      "importance_std": 3.816367067409899
+    }
+  ],
+  "top_5_shap_features": [
+    {
+      "feature": "NT",
+      "mean_abs_shap": 90.93231201171875
+    },
+    {
+      "feature": "TT",
+      "mean_abs_shap": 29.606313705444336
+    },
+    {
+      "feature": "CE",
+      "mean_abs_shap": 27.646032333374023
+    },
+    {
+      "feature": "Cr",
+      "mean_abs_shap": 25.766860961914062
+    },
+    {
+      "feature": "total_alloy",
+      "mean_abs_shap": 9.827690124511719
+    }
+  ],
+  "shap_model_name": "XGBoost"
+}
